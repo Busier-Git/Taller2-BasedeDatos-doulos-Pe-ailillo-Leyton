@@ -1,0 +1,404 @@
+### ==========================================
+### TRABAJADORES
+### ==========================================
+
+### 1. Registrar Trabajador
+POST http://localhost:3000/api/trabajadores/registrar
+Content-Type: application/json
+
+{
+  "bono": 30000,
+  "contrasenia": "clave123",
+  "correo": "bibliotecaria@doulos.cl",
+  "estado": 1,
+  "nombre": "María Paz",
+  "rut": "12.345.678-9",
+  "sueldo": 550000,
+  "Rolid": 1
+}
+
+###
+
+### 2. Login de Trabajador (guarda el token para usarlo abajo)
+POST http://localhost:3000/api/trabajadores/login
+Content-Type: application/json
+
+{
+  "correo": "bibliotecaria@doulos.cl",
+  "contrasenia": "clave123"
+}
+
+###
+
+### 3. Listar todos los Trabajadores
+GET http://localhost:3000/api/trabajadores/listar
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 4. Trabajador con mayor bono
+GET http://localhost:3000/api/trabajadores/mayor-bono
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 5. Actualizar sueldo de un Trabajador (encargado)
+PUT http://localhost:3000/api/trabajadores/sueldo/1
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "sueldo": 620000
+}
+
+###
+
+### ==========================================
+### ROLES
+### ==========================================
+
+### 6. Crear Rol
+POST http://localhost:3000/api/roles/crear
+Content-Type: application/json
+
+{
+  "nombre": "Bibliotecaria"
+}
+
+###
+
+### 7. Listar Roles
+GET http://localhost:3000/api/roles/listar
+
+###
+
+### ==========================================
+### USUARIOS
+### ==========================================
+
+### 8. Registrar Usuario (con edad)
+POST http://localhost:3000/api/usuarios/registrar
+Content-Type: application/json
+
+{
+  "rut": "18.765.432-1",
+  "nombre": "Diego Silva",
+  "edad": 25,
+  "direccion": "Av. Angamos 0610, Antofagasta",
+  "estado": 1
+}
+
+###
+
+### 9. Registrar Usuario menor de edad (para prueba de bloqueo)
+POST http://localhost:3000/api/usuarios/registrar
+Content-Type: application/json
+
+{
+  "rut": "23.456.111-0",
+  "nombre": "Niño Prueba",
+  "edad": 9,
+  "direccion": "Calle Falsa 123",
+  "estado": 1
+}
+
+###
+
+### 10. Buscar Usuario por RUT
+GET http://localhost:3000/api/usuarios/buscar/18.765.432-1
+
+###
+
+### 11. Desactivar (eliminar lógicamente) un Usuario
+PUT http://localhost:3000/api/usuarios/desactivar/2
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 12. Listar usuarios activos
+GET http://localhost:3000/api/usuarios/activos
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 13. Listar TODOS los clientes (activos e inactivos) — Endpoint 10
+GET http://localhost:3000/api/usuarios/todos
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 14. Listar usuarios con al menos un préstamo/venta — Endpoint 9
+GET http://localhost:3000/api/usuarios/con-transacciones
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 15. Listar usuarios Y bibliotecarias — Endpoint 8
+GET http://localhost:3000/api/usuarios/todos-y-bibliotecarias
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### ==========================================
+### LIBROS
+### ==========================================
+
+### 16. Registrar Libro 1 — Cien años de soledad
+POST http://localhost:3000/api/libros/registrar
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "nombre": "Cien años de soledad",
+  "genero": "Realismo Mágico",
+  "autor": "Gabriel García Márquez",
+  "fecha_recepcion": "2026-06-01",
+  "cantidad_copias": 15,
+  "edad_sugerida": 14,
+  "editorial": "Sudamericana",
+  "precio": 12500,
+  "estado": 1
+}
+
+###
+
+### 17. Registrar Libro 2 — Don Quijote
+POST http://localhost:3000/api/libros/registrar
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "nombre": "Don Quijote de la Mancha",
+  "genero": "Novela",
+  "autor": "Miguel de Cervantes",
+  "fecha_recepcion": "2026-06-01",
+  "cantidad_copias": 10,
+  "edad_sugerida": 14,
+  "editorial": "Castalia",
+  "precio": 15000,
+  "estado": 1
+}
+
+###
+
+### 18. Registrar Libro 3 — El Hobbit
+POST http://localhost:3000/api/libros/registrar
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "nombre": "El Hobbit",
+  "genero": "Fantasía",
+  "autor": "J.R.R. Tolkien",
+  "fecha_recepcion": "2026-06-03",
+  "cantidad_copias": 20,
+  "edad_sugerida": 11,
+  "editorial": "George Allen & Unwin",
+  "precio": 16900,
+  "estado": 1
+}
+
+###
+
+### 19. Registrar Libro 4 — Ficción (para probar endpoint 15)
+POST http://localhost:3000/api/libros/registrar
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "nombre": "El Gran Gatsby",
+  "genero": "Ficción",
+  "autor": "F. Scott Fitzgerald",
+  "fecha_recepcion": "2026-01-10",
+  "cantidad_copias": 12,
+  "edad_sugerida": 16,
+  "editorial": "Scribner",
+  "precio": 11000,
+  "estado": 1
+}
+
+###
+
+### 20. Registrar Libro 5 — Comedia (para probar endpoint 16)
+POST http://localhost:3000/api/libros/registrar
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "nombre": "El Quijote Cómico",
+  "genero": "Comedia",
+  "autor": "Autor Ejemplo",
+  "fecha_recepcion": "2025-07-01",
+  "cantidad_copias": 6,
+  "edad_sugerida": 12,
+  "editorial": "Editorial Humor",
+  "precio": 9000,
+  "estado": 1
+}
+
+###
+
+### 21. Actualizar precio de un libro — Endpoint 4
+PUT http://localhost:3000/api/libros/actualizar-precio/1
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "precio": 14000
+}
+
+###
+
+### 22. Listar libros disponibles — Endpoint 11
+GET http://localhost:3000/api/libros/disponibles
+
+###
+
+### 23. Listar libros con préstamo/venta esta semana — Endpoint 12
+GET http://localhost:3000/api/libros/recientes
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 24. Cantidad de libros vendidos en el año actual — Endpoint 14
+GET http://localhost:3000/api/libros/ventas/anio-actual
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 25. Top 10 libros más vendidos género Ficción, 1er semestre 2026 — Endpoint 15
+GET http://localhost:3000/api/libros/top10/ficcion-s1-2026
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 26. 10 libros menos prestados género Comedia, 2do semestre 2025 — Endpoint 16
+GET http://localhost:3000/api/libros/menos10/comedia-s2-2025
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 27. Listar libros por género
+GET http://localhost:3000/api/libros/buscar/genero/Fantasía
+
+###
+
+### 28. Consultar copias disponibles de un libro
+GET http://localhost:3000/api/libros/1/disponibilidad
+
+###
+
+### ==========================================
+### COPIAS DE LIBRO
+### ==========================================
+
+### 29. Registrar Copia de Libro — Endpoint 13 (incrementar stock)
+POST http://localhost:3000/api/copias/registrar
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "codigo_barras": "978-3-16-148410-0",
+  "estado": 1,
+  "Libroid": 1
+}
+
+###
+
+### 30. Registrar segunda copia
+POST http://localhost:3000/api/copias/registrar
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "codigo_barras": "978-3-16-148410-1",
+  "estado": 1,
+  "Libroid": 1
+}
+
+###
+
+### 31. Obtener copias de un libro específico
+GET http://localhost:3000/api/copias/libro/1
+
+###
+
+### 32. Deshabilitar una copia de libro — Endpoint 3
+PUT http://localhost:3000/api/copias/deshabilitar/1
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### ==========================================
+### TRANSACCIONES
+### ==========================================
+
+### 33. Registrar Préstamo — Endpoint 6
+POST http://localhost:3000/api/transacciones/registrar
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "Usuarioid": 1,
+  "libroid": 1,
+  "Copia_libroid": 2,
+  "Fecha": "2026-06-07",
+  "es_prestamo": 1,
+  "es_venta": 0
+}
+
+###
+
+### 34. Registrar Venta — Endpoint 6
+POST http://localhost:3000/api/transacciones/registrar
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "Usuarioid": 1,
+  "libroid": 1,
+  "Copia_libroid": 3,
+  "Fecha": "2026-06-07",
+  "es_venta": 1,
+  "es_prestamo": 0
+}
+
+###
+
+### 35. Intentar transacción con usuario que NO cumple la edad (Error 400)
+POST http://localhost:3000/api/transacciones/registrar
+Authorization: Bearer TU_TOKEN_AQUI
+Content-Type: application/json
+
+{
+  "Usuarioid": 2,
+  "libroid": 1,
+  "Copia_libroid": 4,
+  "Fecha": "2026-06-07",
+  "es_prestamo": 1,
+  "es_venta": 0
+}
+
+###
+
+### 36. Detalle de préstamo/venta de un usuario por fecha — Endpoint 7
+GET http://localhost:3000/api/transacciones/detalle/1/2026-06-07
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 37. Historial completo de transacciones
+GET http://localhost:3000/api/transacciones/historial
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 38. Filtrar transacciones por semestre (1 = Enero-Junio)
+GET http://localhost:3000/api/transacciones/semestre/1
+Authorization: Bearer TU_TOKEN_AQUI
+
+###
+
+### 39. Filtrar transacciones por semestre (2 = Julio-Diciembre)
+GET http://localhost:3000/api/transacciones/semestre/2
+Authorization: Bearer TU_TOKEN_AQUI
